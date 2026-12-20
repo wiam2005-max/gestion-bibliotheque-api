@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Bibliothèque</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <h1 class="mb-4 text-center">Catalogue de la Bibliothèque</h1>
+
+    <!-- Zone de notifications -->
+    <div id="alert-box"></div>
+
+    <div class="row g-4">
+        <!-- Formulaire Ajout / Modification -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white" id="form-title">Ajouter un livre</div>
+                <div class="card-body">
+                    <form id="livre-form">
+                        <input type="hidden" id="livre-id">
+                        <div class="mb-3">
+                            <label class="form-label">Titre *</label>
+                            <input type="text" id="titre" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Auteur *</label>
+                            <input type="text" id="auteur" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Prix (DH) *</label>
+                            <input type="number" step="0.01" min="0" id="prix" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantité *</label>
+                            <input type="number" min="0" id="quantite" class="form-control" required>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success w-100" id="submit-btn">Enregistrer</button>
+                            <button type="button" class="btn btn-secondary d-none" id="cancel-btn">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau du catalogue -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">Liste des livres</div>
+                <div class="card-body table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Titre</th>
+                                <th>Auteur</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="livres-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
