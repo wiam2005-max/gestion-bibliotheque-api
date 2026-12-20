@@ -3,47 +3,38 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreLivreRequest;
+use App\Http\Resources\LivreResource;
+use App\Models\Livre;
+use Illuminate\Http\JsonResponse;
 
 class LivreController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // GET /api/livres — Consulter tous les livres
     public function index()
     {
-        //
+        return LivreResource::collection(Livre::all());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    // POST /api/livres — Ajouter un livre
+    public function store(StoreLivreRequest $request): JsonResponse
     {
-        //
+        $livre = Livre::create($request->validated());
+
+        return (new LivreResource($livre))
+            ->response()
+            ->setStatusCode(201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    // GET /api/livres/{id} — Consulter un livre par son ID
+    public function show(string $id): LivreResource|JsonResponse
     {
-        //
-    }
+        $livre = Livre::find($id);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable.'], 404);
+        }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return new LivreResource($livre);
     }
 }
